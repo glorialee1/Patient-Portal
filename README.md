@@ -1,5 +1,7 @@
 # Patient Portal App 使用者指南｜仁安醫院 Union Hospital
 
+> 📦 **要部署到貴機構自有的雲端環境嗎？** 請交給技術支援團隊參考 [`DEPLOYMENT_GUIDE.md`](./DEPLOYMENT_GUIDE.md)（內含純靜態部署 / Cloudflare Pages 兩種方案，附 IIS、Nginx、Azure、AWS 操作步驟）。已渲染好的純靜態檔案在 [`static-export/`](./static-export/) 資料夾，可直接上傳部署，無需任何建置步驟。
+
 ## Project Overview
 - **Name**: Patient Portal App iAM Smart 使用者指南網站
 - **Goal**: 為仁安醫院 Patient Portal App 即將上線的新功能（透過 iAM Smart「智方便」加入會員 + 急診門診線上付款）建立一個獨立的介紹及使用者指南下載頁面，讓客人可依語言選擇下載對應的 PDF User Manual。
