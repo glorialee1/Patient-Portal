@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="{{LANG_CODE}}">
+<head>
+<meta charset="utf-8" />
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  @page :first {
+    margin: 0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans CJK TC", "Noto Sans", sans-serif;
+    color: #1f2a2a;
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+  .cover {
+    height: 297mm;
+    width: 210mm;
+    position: relative;
+    background: linear-gradient(160deg, #e8f6f2 0%, #f7fcfb 55%, #ffffff 100%);
+    page-break-after: always;
+    padding: 0;
+  }
+  .cover-band {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 14mm;
+    background: linear-gradient(90deg, #006b5b 0%, #00483f 100%);
+  }
+  .cover-goldband {
+    position: absolute;
+    top: 14mm; left: 0; right: 0;
+    height: 3mm;
+    background: #b68b45;
+  }
+  .cover-content {
+    padding: 34mm 22mm 0 22mm;
+  }
+  .cover-logo {
+    height: 13mm;
+    margin-bottom: 18mm;
+  }
+  .cover-eyebrow {
+    display: inline-block;
+    padding: 3mm 6mm;
+    border-radius: 999px;
+    background: rgba(0,107,91,0.1);
+    color: #006b5b;
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 8mm;
+  }
+  .cover-title {
+    font-size: 30px;
+    font-weight: 900;
+    color: #00483f;
+    line-height: 1.3;
+    margin: 0 0 8mm 0;
+    letter-spacing: -0.01em;
+  }
+  .cover-sub {
+    font-size: 14px;
+    color: #344747;
+    max-width: 140mm;
+    margin: 0 0 12mm 0;
+  }
+  .cover-lang-tag {
+    display: inline-block;
+    padding: 2.5mm 6mm;
+    border-radius: 999px;
+    background: #006b5b;
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 6mm;
+  }
+  .cover-feature-list {
+    margin-top: 14mm;
+    display: block;
+  }
+  .cover-feature {
+    display: block;
+    padding: 5mm 0;
+    border-top: 1px solid #d9e8e4;
+    font-size: 12.5px;
+    color: #344747;
+  }
+  .cover-feature:last-child {
+    border-bottom: 1px solid #d9e8e4;
+  }
+  .cover-feature .num {
+    display: inline-block;
+    width: 6mm;
+    height: 6mm;
+    line-height: 6mm;
+    text-align: center;
+    border-radius: 50%;
+    background: #006b5b;
+    color: #fff;
+    font-weight: 800;
+    font-size: 10px;
+    margin-right: 4mm;
+  }
+  .cover-footer {
+    position: absolute;
+    bottom: 14mm;
+    left: 22mm;
+    right: 22mm;
+    font-size: 10.5px;
+    color: #839393;
+    border-top: 1px solid #d9e8e4;
+    padding-top: 5mm;
+  }
+
+  .page {
+    padding: 16mm 18mm 20mm 18mm;
+    position: relative;
+  }
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #006b5b;
+    padding-bottom: 3mm;
+    margin-bottom: 8mm;
+  }
+  .page-header .brand {
+    font-weight: 800;
+    color: #00483f;
+    font-size: 12px;
+  }
+  .page-header .doctitle {
+    color: #839393;
+    font-size: 10.5px;
+  }
+  h2.section-title {
+    font-size: 18px;
+    color: #00483f;
+    margin: 0 0 3mm 0;
+    padding-bottom: 2mm;
+    border-bottom: 1px solid #d9e8e4;
+  }
+  .section-label {
+    color: #b68b45;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    margin: 0 0 1.5mm 0;
+    text-transform: uppercase;
+  }
+  .intro-box {
+    background: #e8f6f2;
+    border: 1px solid #d9e8e4;
+    border-radius: 4mm;
+    padding: 6mm 7mm;
+    margin: 6mm 0 8mm 0;
+  }
+  .intro-box p { margin: 0; color: #1f2a2a; }
+  .req-list {
+    margin: 4mm 0 8mm 0;
+    padding: 0;
+    list-style: none;
+  }
+  .req-list li {
+    padding: 3mm 0 3mm 8mm;
+    position: relative;
+    border-bottom: 1px dashed #d9e8e4;
+  }
+  .req-list li:before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    top: 3mm;
+    color: #006b5b;
+    font-weight: 900;
+  }
+  .step {
+    display: flex;
+    gap: 5mm;
+    margin-bottom: 7mm;
+    page-break-inside: avoid;
+  }
+  .step .stepnum {
+    flex: 0 0 9mm;
+    width: 9mm;
+    height: 9mm;
+    border-radius: 50%;
+    background: #006b5b;
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step .stepbody { flex: 1; }
+  .step .stepbody h4 {
+    margin: 0 0 1.5mm 0;
+    color: #00483f;
+    font-size: 13.5px;
+  }
+  .step .stepbody p {
+    margin: 0;
+    color: #414f4f;
+  }
+  .step .stepbody .tip {
+    margin-top: 2mm;
+    background: #fffaf1;
+    border: 1px solid #ead8b6;
+    border-radius: 3mm;
+    padding: 2.5mm 4mm;
+    font-size: 11px;
+    color: #6b5a34;
+  }
+  .divider-title {
+    margin: 10mm 0 5mm 0;
+    font-size: 15px;
+    color: #006b5b;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+  }
+  .divider-title:before {
+    content: "";
+    width: 4mm;
+    height: 4mm;
+    border-radius: 1mm;
+    background: #b68b45;
+    display: inline-block;
+  }
+  table.faqtable {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4mm 0 8mm 0;
+  }
+  table.faqtable td {
+    border: 1px solid #d9e8e4;
+    padding: 4mm 5mm;
+    vertical-align: top;
+  }
+  table.faqtable td.q {
+    background: #f5fbf9;
+    font-weight: 700;
+    color: #00483f;
+    width: 38%;
+  }
+  .notice {
+    background: #fffaf1;
+    border: 1px solid #ead8b6;
+    border-radius: 4mm;
+    padding: 5mm 6mm;
+    color: #6b5a34;
+    margin-top: 6mm;
+    font-size: 11px;
+  }
+  .page-footer {
+    position: absolute;
+    bottom: 8mm;
+    left: 18mm;
+    right: 18mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.5px;
+    color: #9aabab;
+    border-top: 1px solid #edf4f2;
+    padding-top: 3mm;
+  }
+  .contact-grid {
+    display: flex;
+    gap: 6mm;
+    margin-top: 4mm;
+  }
+  .contact-card {
+    flex: 1;
+    background: #f5fbf9;
+    border: 1px solid #d9e8e4;
+    border-radius: 4mm;
+    padding: 5mm 6mm;
+  }
+  .contact-card .label {
+    color: #839393;
+    font-size: 10.5px;
+    margin-bottom: 1.5mm;
+  }
+  .contact-card .value {
+    color: #00483f;
+    font-weight: 800;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <div class="cover-band"></div>
+  <div class="cover-goldband"></div>
+  <div class="cover-content">
+    <img class="cover-logo" src="{{LOGO_PATH}}" />
+    <div class="cover-lang-tag">{{LANG_TAG}}</div>
+    <div class="cover-eyebrow">{{EYEBROW}}</div>
+    <h1 class="cover-title">{{COVER_TITLE}}</h1>
+    <p class="cover-sub">{{COVER_SUB}}</p>
+
+    <div class="cover-feature-list">
+      <div class="cover-feature"><span class="num">1</span>{{FEATURE1}}</div>
+      <div class="cover-feature"><span class="num">2</span>{{FEATURE2}}</div>
+      <div class="cover-feature"><span class="num">3</span>{{FEATURE3}}</div>
+      <div class="cover-feature"><span class="num">4</span>{{FEATURE4}}</div>
+    </div>
+  </div>
+  <div class="cover-footer">{{FOOTER_HOSPITAL}} &nbsp;|&nbsp; {{FOOTER_DOC}}</div>
+</div>
+
+<!-- PAGE 2: INTRO + REQUIREMENTS -->
+<div class="page">
+  <div class="page-header">
+    <div class="brand">{{FOOTER_HOSPITAL}}</div>
+    <div class="doctitle">{{HEADER_DOCTITLE}}</div>
+  </div>
+
+  <div class="section-label">{{SEC1_LABEL}}</div>
+  <h2 class="section-title">{{SEC1_TITLE}}</h2>
+  <div class="intro-box">
+    <p>{{SEC1_INTRO}}</p>
+  </div>
+
+  <div class="section-label">{{SEC2_LABEL}}</div>
+  <h2 class="section-title">{{SEC2_TITLE}}</h2>
+  <ul class="req-list">
+    <li>{{REQ1}}</li>
+    <li>{{REQ2}}</li>
+    <li>{{REQ3}}</li>
+  </ul>
+
+  <div class="divider-title">{{PARTA_TITLE}}</div>
+
+  <div class="step">
+    <div class="stepnum">1</div>
+    <div class="stepbody">
+      <h4>{{PA_S1_H}}</h4>
+      <p>{{PA_S1_P}}</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="stepnum">2</div>
+    <div class="stepbody">
+      <h4>{{PA_S2_H}}</h4>
+      <p>{{PA_S2_P}}</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="stepnum">3</div>
+    <div class="stepbody">
+      <h4>{{PA_S3_H}}</h4>
+      <p>{{PA_S3_P}}</p>
+      <div class="tip">{{PA_S3_TIP}}</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="stepnum">4</div>
+    <div class="stepbody">
+      <h4>{{PA_S4_H}}</h4>
+      <p>{{PA_S4_P}}</p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>{{FOOTER_DOC}}</span>
+    <span>{{PAGE2_OF}}</span>
+  </div>
+</div>
+
+<!-- PAGE 3: PART B PAYMENT STEPS -->
+<div class="page">
+  <div class="page-header">
+    <div class="brand">{{FOOTER_HOSPITAL}}</div>
+    <div class="doctitle">{{HEADER_DOCTITLE}}</div>
+  </div>
+
+  <div class="divider-title">{{PARTB_TITLE}}</div>
+  <div class="intro-box">
+    <p>{{PARTB_INTRO}}</p>
+  </div>
+
+  <div class="step">
+    <div class="stepnum">1</div>
+    <div class="stepbody">
+      <h4>{{PB_S1_H}}</h4>
+      <p>{{PB_S1_P}}</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="stepnum">2</div>
+    <div class="stepbody">
+      <h4>{{PB_S2_H}}</h4>
+      <p>{{PB_S2_P}}</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="stepnum">3</div>
+    <div class="stepbody">
+      <h4>{{PB_S3_H}}</h4>
+      <p>{{PB_S3_P}}</p>
+      <div class="tip">{{PB_S3_TIP}}</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="stepnum">4</div>
+    <div class="stepbody">
+      <h4>{{PB_S4_H}}</h4>
+      <p>{{PB_S4_P}}</p>
+    </div>
+  </div>
+
+  <div class="divider-title">{{FAQ_TITLE}}</div>
+  <table class="faqtable">
+    <tr><td class="q">{{FAQ1_Q}}</td><td>{{FAQ1_A}}</td></tr>
+    <tr><td class="q">{{FAQ2_Q}}</td><td>{{FAQ2_A}}</td></tr>
+    <tr><td class="q">{{FAQ3_Q}}</td><td>{{FAQ3_A}}</td></tr>
+    <tr><td class="q">{{FAQ4_Q}}</td><td>{{FAQ4_A}}</td></tr>
+  </table>
+
+  <div class="notice">{{DISCLAIMER}}</div>
+
+  <div class="page-footer">
+    <span>{{FOOTER_DOC}}</span>
+    <span>{{PAGE3_OF}}</span>
+  </div>
+</div>
+
+<!-- PAGE 4: CONTACT -->
+<div class="page">
+  <div class="page-header">
+    <div class="brand">{{FOOTER_HOSPITAL}}</div>
+    <div class="doctitle">{{HEADER_DOCTITLE}}</div>
+  </div>
+
+  <div class="divider-title">{{CONTACT_TITLE}}</div>
+  <p style="color:#414f4f;">{{CONTACT_INTRO}}</p>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="label">{{CONTACT_PHONE_LABEL}}</div>
+      <div class="value">{{CONTACT_PHONE}}</div>
+    </div>
+    <div class="contact-card">
+      <div class="label">{{CONTACT_EMAIL_LABEL}}</div>
+      <div class="value">{{CONTACT_EMAIL}}</div>
+    </div>
+    <div class="contact-card">
+      <div class="label">{{CONTACT_WEB_LABEL}}</div>
+      <div class="value">{{CONTACT_WEB}}</div>
+    </div>
+  </div>
+
+  <div class="divider-title" style="margin-top:14mm;">{{IAMSMART_TITLE}}</div>
+  <p style="color:#414f4f;">{{IAMSMART_INTRO}}</p>
+
+  <div class="notice" style="margin-top:14mm;">{{FINAL_NOTE}}</div>
+
+  <div class="page-footer">
+    <span>{{FOOTER_DOC}}</span>
+    <span>{{PAGE4_OF}}</span>
+  </div>
+</div>
+
+</body>
+</html>

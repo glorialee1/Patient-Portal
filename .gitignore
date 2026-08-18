@@ -31,3 +31,7 @@ lerna-debug.log*
 
 # misc
 .DS_Store
+
+# Python venv / cache (pdf generation helper)
+pdf_gen/__pycache__/
+*.pyc
