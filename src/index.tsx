@@ -407,7 +407,7 @@ const PAGE_HTML = `<!doctype html>
       border-radius: var(--radius-lg);
       background: linear-gradient(135deg, var(--uh-mint), #f4faf9);
       border: 1px solid var(--border);
-      text-align: center;
+      text-align: left;
     }
     .qr-panel-title {
       font-weight: 800;
@@ -417,7 +417,7 @@ const PAGE_HTML = `<!doctype html>
     }
     .qr-panel-row {
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 32px;
       flex-wrap: wrap;
       margin-bottom: 22px;
@@ -435,15 +435,6 @@ const PAGE_HTML = `<!doctype html>
       padding: 10px;
       border-radius: 16px;
       border: 1px solid var(--border);
-    }
-    .qr-item-label {
-      font-weight: 700;
-      color: var(--uh-green-dark);
-      padding: 4px 14px;
-      border-radius: 999px;
-      background: var(--white);
-      border: 1px solid var(--border);
-      font-size: 13.5px;
     }
 
     /* Steps */
@@ -792,11 +783,9 @@ const PAGE_HTML = `<!doctype html>
           <div class="qr-panel-row">
             <div class="qr-item">
               <img src="/static/images/qr-ios.png" alt="下載 iOS 版仁安醫院 App 二維碼" />
-              <span class="qr-item-label">iOS 系統</span>
             </div>
             <div class="qr-item">
               <img src="/static/images/qr-android.png" alt="下載 Android 版仁安醫院 App 二維碼" />
-              <span class="qr-item-label">Android 系統</span>
             </div>
           </div>
           <div class="app-store-row">
