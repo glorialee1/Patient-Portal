@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Patient Portal App 使用者指南｜iAM Smart 會員登記及線上付款｜仁安醫院</title>
-  <meta name="description" content="了解如何透過 iAM Smart 加入仁安醫院會員，並於 Patient Portal App 使用急診門診線上付款功能。立即查閱繁體中文、English、简体中文使用者指南。" />
+  <title>仁安醫院手機應用程式 使用者指南｜iAM Smart 會員登記及線上付款｜仁安醫院</title>
+  <meta name="description" content="了解如何透過 iAM Smart 加入仁安醫院會員，並於仁安醫院手機應用程式使用急症門診線上付款功能。立即查閱帳單紀錄、預先取號及家庭成員使用指南（繁體中文、English、简体中文）。" />
   <link rel="icon" type="image/png" href="/static/images/union_logo.png" />
 
   <style>
@@ -233,6 +233,20 @@
       overflow: hidden;
     }
 
+    .phone-screen-photo {
+      padding: 0;
+      height: 560px;
+      min-height: 0;
+      display: flex;
+    }
+    .phone-screen-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 32px;
+    }
+
     .phone-top {
       width: 92px; height: 6px;
       border-radius: 999px;
@@ -338,6 +352,87 @@
       margin: 0; color: var(--muted);
     }
 
+    /* Usage conditions */
+    .condition-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+    .condition-card {
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      border: 1px solid var(--border);
+    }
+    .condition-card.positive {
+      background: #eef8f3;
+      border-color: #bfe3cf;
+    }
+    .condition-card.negative {
+      background: #fdf1ef;
+      border-color: #f2c9c2;
+    }
+    .condition-title {
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 12px;
+      color: var(--uh-green-deep);
+    }
+    .condition-card.negative .condition-title { color: #a13c2e; }
+    .condition-card ul { margin: 0; padding-left: 20px; color: var(--text); }
+    .condition-card li { margin-bottom: 6px; }
+    .condition-footnote {
+      margin: 16px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* QR download panel */
+    .qr-panel {
+      margin-top: 40px;
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--uh-mint), #f4faf9);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .qr-panel-title {
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--uh-green-deep);
+      margin-bottom: 20px;
+    }
+    .qr-panel-row {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .qr-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .qr-item img {
+      width: 140px;
+      height: 140px;
+      background: var(--white);
+      padding: 10px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+    .qr-item-label {
+      font-weight: 700;
+      color: var(--uh-green-dark);
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
     /* Steps */
     .steps {
       display: grid;
@@ -363,41 +458,69 @@
     }
 
     /* Manuals */
-    .manual-grid {
+    .manual-groups {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
     }
-    .manual-card {
-      display: block;
+    .manual-group {
       padding: 28px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 12px 28px rgba(0, 70, 70, 0.06);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    .manual-card:hover {
+    .manual-group:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow);
       border-color: rgba(0, 128, 133, 0.35);
     }
-    .manual-lang {
+    .manual-group-icon {
+      width: 46px; height: 46px;
+      display: grid; place-items: center;
+      border-radius: 14px;
+      background: var(--uh-mint);
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    .manual-group h3 {
+      margin: 0 0 8px;
+      color: var(--uh-green-deep);
+      font-size: 19px;
+    }
+    .manual-group p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      min-height: 66px;
+    }
+    .manual-lang-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
       display: inline-flex;
-      padding: 5px 12px;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
       border-radius: 999px;
       background: var(--uh-mint);
       color: var(--uh-green-dark);
-      font-weight: 800;
+      font-weight: 700;
       font-size: 14px;
-      margin-bottom: 18px;
+      border: 1px solid transparent;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .manual-action {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 22px;
-      color: var(--uh-green);
-      font-weight: 800;
+    a.lang-btn:hover {
+      background: var(--uh-green);
+      color: var(--white);
     }
-    .manual-action::after { content: "\2197"; font-size: 16px; }
-    .manual-meta { margin-top: 10px; color: #839393; font-size: 14px; }
+    .lang-btn.is-disabled {
+      background: #f1f4f4;
+      color: #a7b3b3;
+      cursor: default;
+    }
 
     /* Download App */
     .app-store-row {
@@ -472,7 +595,8 @@
       .phone { transform: none; }
       .feature-grid { grid-template-columns: repeat(2, 1fr); }
       .steps { grid-template-columns: repeat(2, 1fr); }
-      .manual-grid { grid-template-columns: 1fr; }
+      .manual-groups { grid-template-columns: 1fr; }
+      .condition-grid { grid-template-columns: 1fr; }
       .site-header .brand-sub { display: none; }
     }
 
@@ -483,8 +607,12 @@
       .feature-grid, .steps { grid-template-columns: 1fr; }
       .btn { width: 100%; }
       .phone-screen { min-height: 480px; }
+      .phone-screen-photo { height: 480px; }
       .header-cta { display: none; }
       .topbar .container { justify-content: center; text-align: center; }
+      .qr-panel { padding: 24px 18px; }
+      .qr-panel-row { gap: 20px; }
+      .qr-item img { width: 110px; height: 110px; }
     }
   </style>
 </head>
@@ -504,7 +632,7 @@
         <div class="brand">
           <img src="/static/images/union_logo.png" alt="仁安醫院 Union Hospital Logo" />
           <div class="brand-divider"></div>
-          <span class="brand-sub">Patient Portal App</span>
+          <span class="brand-sub">仁安醫院手機應用程式</span>
         </div>
         <a class="header-cta" href="#manuals">
           <span>📄</span> 查看使用者指南
@@ -517,16 +645,16 @@
       <div class="container hero-grid">
         <div>
           <nav class="breadcrumb" aria-label="Breadcrumb">
-            首頁 <span>/</span> 手機應用程式 <span>/</span> Patient Portal App 使用者指南
+            首頁 <span>/</span> 手機應用程式 <span>/</span> 仁安醫院手機應用程式 使用者指南
           </nav>
 
-          <p class="eyebrow">Patient Portal App 新功能</p>
+          <p class="eyebrow">仁安醫院手機應用程式 新功能</p>
 
           <h1>透過 iAM Smart 加入仁安醫院會員</h1>
 
           <p class="lead">
             客人可透過 iAM Smart「智方便」完成身份認證並加入仁安醫院會員。
-            當使用急診門診服務時，可於 Patient Portal App 內線上支付該次診症費用，
+            當使用急症門診服務時，可於仁安醫院手機應用程式內線上支付該次診症費用，
             有助減少現場排隊及等候時間。
           </p>
 
@@ -538,35 +666,10 @@
           </div>
         </div>
 
-        <div class="phone-wrap" aria-hidden="true">
+        <div class="phone-wrap">
           <div class="phone">
-            <div class="phone-screen">
-              <div class="phone-top"></div>
-              <div class="app-title-row">
-                <img src="/static/images/union_logo.png" alt="" />
-                <div class="app-title">Patient Portal</div>
-              </div>
-
-              <div class="screen-card highlight">
-                <small>新功能</small>
-                <strong>iAM Smart 會員登記</strong>
-                <span class="mock-btn">立即開始</span>
-              </div>
-
-              <div class="screen-card">
-                <small>線上支付</small>
-                <strong>急診門診診症費用</strong>
-              </div>
-
-              <div class="screen-card">
-                <small>狀態</small>
-                <strong>付款確認及紀錄</strong>
-              </div>
-
-              <div class="screen-card">
-                <small>User Manual</small>
-                <strong>繁體中文 / English / 简体中文</strong>
-              </div>
+            <div class="phone-screen phone-screen-photo">
+              <img src="/static/images/app-login-screen.jpg" alt="仁安醫院手機應用程式登入畫面截圖" />
             </div>
           </div>
         </div>
@@ -580,7 +683,7 @@
           <div class="section-label">新功能焦點</div>
           <h2>更方便快捷的會員登記及付款體驗</h2>
           <p class="section-desc">
-            透過 Patient Portal App，客人可使用 iAM Smart「智方便」完成身份認證，
+            透過仁安醫院手機應用程式，客人可使用 iAM Smart「智方便」完成身份認證，
             並於指定服務使用線上付款功能。
           </p>
         </div>
@@ -601,7 +704,7 @@
           <article class="feature-card">
             <div class="icon">💳</div>
             <h3>線上支付</h3>
-            <p>使用急診門診服務後，可透過 App 支付該次診症相關費用。</p>
+            <p>使用急症門診服務後，可透過 App 支付該次診症相關費用<sup>＊</sup>。</p>
           </article>
 
           <article class="feature-card">
@@ -610,6 +713,26 @@
             <p>完成線上付款後，可減少於櫃檯輪候付款的時間。</p>
           </article>
         </div>
+
+        <div class="condition-grid">
+          <div class="condition-card positive">
+            <div class="condition-title">✓ 使用條件</div>
+            <ul>
+              <li>以智方便登記成為仁安醫院會員</li>
+              <li>賬單為港幣 $5,000 或以下</li>
+              <li>非醫療券／保險簽單</li>
+            </ul>
+          </div>
+          <div class="condition-card negative">
+            <div class="condition-title">✋ 不適用情況</div>
+            <ul>
+              <li>非以智方便登記成為仁安醫院會員</li>
+              <li>賬單為港幣 $5,001 以上</li>
+              <li>需以醫療券或其他扣賬方式支付</li>
+            </ul>
+          </div>
+        </div>
+        <p class="condition-footnote">＊線上支付功能目前僅適用於急症門診港幣 $5,000 元或以下的診症費用。需要使用醫療券餘額／保險申領或扣帳的客人，請至等候繳費櫃檯叫號繳費。</p>
       </div>
     </section>
 
@@ -620,14 +743,14 @@
           <div class="section-label">如何使用</div>
           <h2>簡單幾步即可開始</h2>
           <p class="section-desc">
-            請先確保已安裝 Patient Portal App，並已登記 iAM Smart「智方便」帳戶。
+            請先確保已安裝仁安醫院手機應用程式，並已登記 iAM Smart「智方便」帳戶。
           </p>
         </div>
 
         <div class="steps">
           <article class="step-card">
             <h3>開啟 App</h3>
-            <p>下載或開啟 Patient Portal App。</p>
+            <p>下載或開啟仁安醫院手機應用程式。</p>
           </article>
 
           <article class="step-card">
@@ -642,13 +765,31 @@
 
           <article class="step-card">
             <h3>使用服務</h3>
-            <p>於急診門診服務使用相關功能。</p>
+            <p>於急症門診服務使用相關功能。</p>
           </article>
 
           <article class="step-card">
             <h3>線上付款</h3>
             <p>收到付款提示後，於 App 內完成該次診症費用付款。</p>
           </article>
+        </div>
+
+        <div class="qr-panel">
+          <div class="qr-panel-title">立即掃瞄二維碼下載體驗</div>
+          <div class="qr-panel-row">
+            <div class="qr-item">
+              <img src="/static/images/qr-ios.png" alt="下載 iOS 版仁安醫院 App 二維碼" />
+              <span class="qr-item-label">iOS 系統</span>
+            </div>
+            <div class="qr-item">
+              <img src="/static/images/qr-android.png" alt="下載 Android 版仁安醫院 App 二維碼" />
+              <span class="qr-item-label">Android 系統</span>
+            </div>
+          </div>
+          <div class="app-store-row">
+            <a href="https://apps.apple.com/hk/app/union-hospital-%E4%BB%81%E5%AE%89%E9%86%AB%E9%99%A2/id1290033697" target="_blank" rel="noopener noreferrer"><img src="/static/images/appstore-badge.svg" alt="Download on the App Store" /></a>
+            <a href="https://play.google.com/store/apps/details?id=org.unionhospital.uh&hl=zh_HK" target="_blank" rel="noopener noreferrer"><img src="/static/images/googleplay-badge.svg" alt="GET IT ON Google Play" /></a>
+          </div>
         </div>
       </div>
     </section>
@@ -658,58 +799,49 @@
       <div class="container">
         <div class="section-head">
           <div class="section-label">User Manual</div>
-          <h2>選擇語言開啟使用者指南</h2>
+          <h2>選擇功能及語言開啟使用者指南</h2>
           <p class="section-desc">
-            請選擇合適的語言版本，查看如何透過 iAM Smart 加入仁安醫院會員及使用線上付款功能。
+            仁安醫院手機應用程式使用者指南分為三大功能，請選擇合適的語言版本查閱詳細操作步驟。
           </p>
         </div>
 
-        <div class="manual-grid">
-          <a
-            class="manual-card"
-            href="/files/patient-portal-iam-smart-user-manual-tc.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="開啟繁體中文使用者指南 PDF"
-          >
-            <span class="manual-lang">繁體中文</span>
-            <h3>使用者指南</h3>
-            <p>適合繁體中文用戶閱讀。</p>
-            <div class="manual-action">開啟 PDF</div>
-            <div class="manual-meta">PDF｜新視窗開啟</div>
-          </a>
+        <div class="manual-groups">
+          <article class="manual-group">
+            <div class="manual-group-icon">🧾</div>
+            <h3>帳單紀錄使用指南</h3>
+            <p>查看及支付線上掛號帳單，並瀏覽已繳費的歷史紀錄。</p>
+            <div class="manual-lang-row">
+              <a class="lang-btn" href="/files/manuals/billing-record-guide-tc.pdf" target="_blank" rel="noopener noreferrer">繁體中文</a>
+              <span class="lang-btn is-disabled" title="敬請期待">English</span>
+              <span class="lang-btn is-disabled" title="敬請期待">简体中文</span>
+            </div>
+          </article>
 
-          <a
-            class="manual-card"
-            href="/files/patient-portal-iam-smart-user-manual-en.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open English User Manual PDF"
-          >
-            <span class="manual-lang">English</span>
-            <h3>User Manual</h3>
-            <p>For English users.</p>
-            <div class="manual-action">Open PDF</div>
-            <div class="manual-meta">PDF｜Opens in a new tab</div>
-          </a>
+          <article class="manual-group">
+            <div class="manual-group-icon">🎫</div>
+            <h3>預先取號使用指南</h3>
+            <p>了解如何以 iAM Smart 會員身份，為自己或家人預先進行急症門診線上取號。</p>
+            <div class="manual-lang-row">
+              <a class="lang-btn" href="/files/manuals/pre-registration-guide-tc.pdf" target="_blank" rel="noopener noreferrer">繁體中文</a>
+              <span class="lang-btn is-disabled" title="敬請期待">English</span>
+              <span class="lang-btn is-disabled" title="敬請期待">简体中文</span>
+            </div>
+          </article>
 
-          <a
-            class="manual-card"
-            href="/files/patient-portal-iam-smart-user-manual-sc.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="打开简体中文用户指南 PDF"
-          >
-            <span class="manual-lang">简体中文</span>
-            <h3>用户指南</h3>
-            <p>适合简体中文用户阅读。</p>
-            <div class="manual-action">打开 PDF</div>
-            <div class="manual-meta">PDF｜于新视窗开启</div>
-          </a>
+          <article class="manual-group">
+            <div class="manual-group-icon">👪</div>
+            <h3>家庭成員使用指南</h3>
+            <p>學習如何在 App 內新增家庭成員，並為已綁定家人使用取號及線上付款服務。</p>
+            <div class="manual-lang-row">
+              <a class="lang-btn" href="/files/manuals/family-members-guide-tc.pdf" target="_blank" rel="noopener noreferrer">繁體中文</a>
+              <span class="lang-btn is-disabled" title="敬請期待">English</span>
+              <span class="lang-btn is-disabled" title="敬請期待">简体中文</span>
+            </div>
+          </article>
         </div>
 
         <div class="notice-card">
-          備註：實際服務範圍、付款安排及功能顯示以 Patient Portal App 及仁安醫院最新公布為準。
+          備註：English／简体中文版本使用指南即將推出。實際服務範圍、付款安排及功能顯示以仁安醫院手機應用程式及仁安醫院最新公布為準。
         </div>
       </div>
     </section>
@@ -730,17 +862,22 @@
 
           <details>
             <summary>線上付款是否適用於所有服務？</summary>
-            <p>線上付款功能適用範圍以 Patient Portal App 顯示及仁安醫院最新公布為準。</p>
+            <p>線上支付功能目前僅適用於急症門診港幣 $5,000 元或以下的診症費用。需要使用醫療券餘額／保險申領或扣帳的客人，請至等候繳費櫃檯叫號繳費。</p>
           </details>
 
           <details>
             <summary>完成付款後可以查閱紀錄嗎？</summary>
-            <p>客人可於 Patient Portal App 內按相關指示查閱付款狀態或紀錄，實際顯示以 App 功能為準。</p>
+            <p>客人可於仁安醫院手機應用程式內按相關指示查閱付款狀態或紀錄，實際顯示以 App 功能為準。</p>
           </details>
 
           <details>
             <summary>如尚未登記 iAM Smart「智方便」，應如何開始？</summary>
-            <p>客人可於 Google Play 或 App Store 下載「智方便」應用程式，並按指示完成登記，登記成功後即可於 Patient Portal App 內使用相關功能。</p>
+            <p>客人可於 Google Play 或 App Store 下載「智方便」應用程式，並按指示完成登記，登記成功後即可於仁安醫院手機應用程式內使用相關功能。</p>
+          </details>
+
+          <details>
+            <summary>「家庭成員」功能可以做什麼？</summary>
+            <p>透過會員帳戶，您可於 App 內新增／移除家庭成員，並為已綁定的家人使用線上急症門診取號服務，以及為其門診帳單進行線上付款。線上付款功能僅支援通過 iAM Smart「智方便」綁定登入的會員用戶。</p>
           </details>
         </div>
       </div>
@@ -759,7 +896,7 @@
         <div class="foot-col">
           <a href="https://www.union.org/tc/" target="_blank" rel="noopener noreferrer">仁安醫院主網站</a>
           <a href="https://www.union.org/tc/union-hospital-apps" target="_blank" rel="noopener noreferrer">手機應用程式</a>
-          <a href="#manuals">Patient Portal User Manual</a>
+          <a href="#manuals">手機應用程式使用者指南</a>
         </div>
         <div class="foot-col">
           <a href="tel:26083388">查詢熱線：2608 3388</a>
@@ -767,7 +904,7 @@
         </div>
       </div>
       <div class="container foot-bottom">
-        © 1970 Union Hospital 仁安醫院. All rights reserved. 本頁面內容僅供參考，實際服務及功能以 Patient Portal App 及仁安醫院最新公布為準。
+        © 2026 Union Hospital 仁安醫院. All rights reserved. 本頁面內容僅供參考，實際服務及功能以仁安醫院手機應用程式及仁安醫院最新公布為準。
       </div>
     </footer>
 
