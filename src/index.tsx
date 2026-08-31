@@ -811,8 +811,8 @@ const PAGE_HTML = `<!doctype html>
             <p>查看及支付線上掛號帳單，並瀏覽已繳費的歷史紀錄。</p>
             <div class="manual-lang-row">
               <a class="lang-btn" href="/files/manuals/billing-record-guide-tc.pdf" target="_blank" rel="noopener noreferrer">繁體中文</a>
-              <span class="lang-btn is-disabled" title="敬請期待">English</span>
-              <span class="lang-btn is-disabled" title="敬請期待">简体中文</span>
+              <a class="lang-btn" href="/files/manuals/billing-record-guide-en.pdf" target="_blank" rel="noopener noreferrer">English</a>
+              <a class="lang-btn" href="/files/manuals/billing-record-guide-sc.pdf" target="_blank" rel="noopener noreferrer">简体中文</a>
             </div>
           </article>
 
@@ -822,8 +822,8 @@ const PAGE_HTML = `<!doctype html>
             <p>了解如何以 iAM Smart 會員身份，為自己或家人預先進行急症門診線上取號。</p>
             <div class="manual-lang-row">
               <a class="lang-btn" href="/files/manuals/pre-registration-guide-tc.pdf" target="_blank" rel="noopener noreferrer">繁體中文</a>
-              <span class="lang-btn is-disabled" title="敬請期待">English</span>
-              <span class="lang-btn is-disabled" title="敬請期待">简体中文</span>
+              <a class="lang-btn" href="/files/manuals/pre-registration-guide-en.pdf" target="_blank" rel="noopener noreferrer">English</a>
+              <a class="lang-btn" href="/files/manuals/pre-registration-guide-sc.pdf" target="_blank" rel="noopener noreferrer">简体中文</a>
             </div>
           </article>
 
@@ -833,14 +833,14 @@ const PAGE_HTML = `<!doctype html>
             <p>了解如何添加家人，並為家人進行急症門診登記及線上支付。</p>
             <div class="manual-lang-row">
               <a class="lang-btn" href="/files/manuals/family-members-guide-tc.pdf" target="_blank" rel="noopener noreferrer">繁體中文</a>
-              <span class="lang-btn is-disabled" title="敬請期待">English</span>
-              <span class="lang-btn is-disabled" title="敬請期待">简体中文</span>
+              <a class="lang-btn" href="/files/manuals/family-members-guide-en.pdf" target="_blank" rel="noopener noreferrer">English</a>
+              <a class="lang-btn" href="/files/manuals/family-members-guide-sc.pdf" target="_blank" rel="noopener noreferrer">简体中文</a>
             </div>
           </article>
         </div>
 
         <div class="notice-card">
-          備註：English／简体中文版本使用指南即將推出。實際服務範圍、付款安排及功能顯示以仁安醫院手機應用程式及仁安醫院最新公布為準。
+          備註：實際服務範圍、付款安排及功能顯示以仁安醫院手機應用程式及仁安醫院最新公布為準。
         </div>
       </div>
     </section>
